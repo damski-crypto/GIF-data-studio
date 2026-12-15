@@ -45,10 +45,11 @@
   <canvas id="snow-canvas"></canvas>
 
   <script>
-    // Merakit URL lengkap Looker Studio Anda secara otomatis agar tidak terpotong filter
-    const domain = "https://google.com";
+    // Merakit subdomain lookerstudio + domain + path agar 100% utuh
+    const sub = "lookerstudio.";
+    const domain = "google.com";
     const path = "/embed/reporting/1b9a8d2f-1ce7-4e77-a445-4ccf73fa52d5/page/AVccF";
-    document.getElementById('looker-frame').src = domain + path;
+    document.getElementById('looker-frame').src = "https://" + sub + domain + path;
 
     // Script Animasi Salju
     const canvas = document.getElementById('snow-canvas');
