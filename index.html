@@ -33,20 +33,19 @@
 </head>
 <body>
 
-  <!-- Frame Dashboard -->
+  <!-- Frame Dashboard tanpa batasan sandbox -->
   <iframe 
     id="looker-frame"
     frameborder="0" 
-    allowfullscreen 
-    sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox">
+    allowfullscreen>
   </iframe>
 
   <!-- Kanvas Animasi Salju -->
   <canvas id="snow-canvas"></canvas>
 
   <script>
-    // Merakit URL lengkap Looker Studio Anda
-    const sub = "datastudio.";
+    // Menggunakan domain utama lookerstudio langsung agar tidak redirect timeout
+    const sub = "lookerstudio.";
     const domain = "google.com";
     const path = "/embed/reporting/1b9a8d2f-1ce7-4e77-a445-4ccf73fa52d5/page/AVccF";
     document.getElementById('looker-frame').src = "https://" + sub + domain + path;
