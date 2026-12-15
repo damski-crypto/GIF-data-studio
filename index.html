@@ -3,79 +3,95 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Animasi Salju</title>
+  <title>Dashboard Report</title>
   <style>
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background-color: #000000 !important;
-      pointer-events: none;
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body, html { 
+      width: 100%; 
+      height: 100%; 
+      overflow: hidden; 
+      background: #f4f4f4; 
     }
-    canvas {
+    
+    /* Membuat dashboard Looker Studio tampil layar penuh */
+    iframe {
+      width: 100vw;
+      height: 100vh;
+      border: 0;
       display: block;
+    }
+
+    /* Layer salju di atas dashboard namun tembus klik */
+    #snow-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none; 
+      z-index: 9999;
     }
   </style>
 </head>
 <body>
 
-<canvas id="snowCanvas"></canvas>
+  <!-- Embed Looker Studio Anda -->
+  <iframe 
+    src="https://google.com" 
+    frameborder="0" 
+    allowfullscreen 
+    sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox">
+  </iframe>
 
-<script>
-  const canvas = document.getElementById('snowCanvas');
-  const ctx = canvas.getContext('2d');
+  <!-- Kanvas Animasi Salju -->
+  <canvas id="snow-canvas"></canvas>
 
-  let width = canvas.width = window.innerWidth;
-  let height = canvas.height = window.innerHeight;
+  <script>
+    const canvas = document.getElementById('snow-canvas');
+    const ctx = canvas.getContext('2d');
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
 
-  window.addEventListener('resize', () => {
-    width = canvas.width = window.innerWidth;
-    height = canvas.height = window.innerHeight;
-  });
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
 
-  const jumlahSalju = 70;
-  const snowflakes = [];
-
-  for (let i = 0; i < jumlahSalju; i++) {
-    snowflakes.push({
+    const flakes = Array.from({ length: 85 }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      radius: Math.random() * 2.5 + 1,
-      speedY: Math.random() * 0.8 + 0.3,
-      speedX: Math.random() * 0.4 - 0.2,
-      opacity: Math.random() * 0.6 + 0.3
-    });
-  }
+      r: Math.random() * 3.5 + 1.5,
+      d: Math.random() * 1 + 0.5
+    }));
 
-  function drawSnowflakes() {
-    ctx.clearRect(0, 0, width, height);
-
-    for (let i = 0; i < snowflakes.length; i++) {
-      const f = snowflakes[i];
-      
+    function drawSnow() {
+      ctx.clearRect(0, 0, width, height);
+      // Menggunakan warna biru es lembut agar terlihat di background putih maupun gelap
+      ctx.fillStyle = "rgba(173, 216, 230, 0.85)"; 
       ctx.beginPath();
-      ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
-      ctx.fill();
-
-      f.y += f.speedY;
-      f.x += f.speedX;
-
-      if (f.y > height) {
-        f.y = -5;
-        f.x = Math.random() * width;
+      for (let f of flakes) {
+        ctx.moveTo(f.x, f.y);
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
       }
-      if (f.x > width) f.x = 0;
-      if (f.x < 0) f.x = width;
+      ctx.fill();
+      moveSnow();
     }
 
-    requestAnimationFrame(drawSnowflakes);
-  }
+    let angle = 0;
+    function moveSnow() {
+      angle += 0.01;
+      for (let f of flakes) {
+        f.y += Math.pow(f.d, 2) + 0.8;
+        f.x += Math.sin(angle) * 0.8;
+        if (f.y > height) {
+          f.y = -5;
+          f.x = Math.random() * width;
+        }
+      }
+    }
 
-  drawSnowflakes();
-</script>
+    setInterval(drawSnow, 25);
+  </script>
 
 </body>
 </html>
