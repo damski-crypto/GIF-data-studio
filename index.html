@@ -13,7 +13,6 @@
       background: #f4f4f4; 
     }
     
-    /* Membuat dashboard Looker Studio tampil layar penuh */
     iframe {
       width: 100vw;
       height: 100vh;
@@ -21,7 +20,6 @@
       display: block;
     }
 
-    /* Layer salju di atas dashboard namun tembus klik */
     #snow-canvas {
       position: fixed;
       top: 0;
@@ -35,7 +33,7 @@
 </head>
 <body>
 
-  <!-- Embed Looker Studio Anda -->
+  <!-- Tautan lengkap Looker Studio Anda -->
   <iframe 
     src="https://google.com" 
     frameborder="0" 
@@ -43,7 +41,6 @@
     sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox">
   </iframe>
 
-  <!-- Kanvas Animasi Salju -->
   <canvas id="snow-canvas"></canvas>
 
   <script>
@@ -66,7 +63,6 @@
 
     function drawSnow() {
       ctx.clearRect(0, 0, width, height);
-      // Menggunakan warna biru es lembut agar terlihat di background putih maupun gelap
       ctx.fillStyle = "rgba(173, 216, 230, 0.85)"; 
       ctx.beginPath();
       for (let f of flakes) {
